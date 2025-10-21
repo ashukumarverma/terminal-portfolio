@@ -5,7 +5,11 @@ import { WelcomeMessage } from "./terminal/WelcomeMessage";
 import { handleCommand, handleKeyDown } from "./terminal/handlers";
 import { CommandOutput } from "./terminal/types";
 
-const Terminal = () => {
+interface TerminalProps {
+  onBack?: () => void;
+}
+
+const Terminal = ({ onBack }: TerminalProps) => {
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<CommandOutput[]>([]);
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
@@ -56,9 +60,17 @@ const Terminal = () => {
 
   return (
     <div
-      className="min-h-screen bg-black text-green-400 font-mono p-4"
+      className="min-h-screen bg-black text-green-400 font-mono p-4 relative"
       onClick={() => inputRef.current?.focus()}
     >
+      {onBack && (
+        <button
+          onClick={onBack}
+          className="fixed top-4 right-4 z-50 px-4 py-2 bg-green-900/30 text-green-400 rounded border border-green-400/30 hover:bg-green-900/50 transition-colors"
+        >
+          ← Switch Mode
+        </button>
+      )}
       <div
         ref={terminalRef}
         className="max-w-5xl mx-auto pb-20 overflow-y-auto"
